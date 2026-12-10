@@ -1,6 +1,32 @@
 {
   "name": "signature-scheme-lab",
   "version": "0.1.0",
+  "description": "Browser lab that compares the bytes 11 signature schemes (Ed25519, secp256k1, BLS12-381, Lamport and Winternitz one-time, ML-DSA, SLH-DSA) spend on keys and signatures against Solana v1 (4,096 bytes) and legacy (1,232) limits, with real in-browser sign and verify. Sizing study only: signs and sends no transaction.",
+  "keywords": [
+    "signature-schemes",
+    "post-quantum",
+    "ml-dsa",
+    "slh-dsa",
+    "ed25519",
+    "secp256k1",
+    "bls12-381",
+    "lamport",
+    "winternitz",
+    "solana",
+    "transaction-v1",
+    "noble-curves",
+    "web-worker",
+    "browser-tool"
+  ],
+  "homepage": "https://github.com/nirholas/signature-scheme-lab#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/signature-scheme-lab.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nirholas/signature-scheme-lab/issues"
+  },
+  "license": "MIT",
   "private": true,
   "type": "module",
   "engines": {

@@ -2,7 +2,7 @@
 
 ## Job to be done
 
-Compare byte budgets for Ed25519, secp256k1, BLS, and one-time signatures.
+Compare the bytes that 11 signature schemes (Ed25519, secp256k1, BLS12-381, Lamport and Winternitz one-time signatures, ML-DSA, SLH-DSA) spend on public keys and signatures against the Solana transaction v1 and legacy limits, and measure each scheme with real key generation, signing and verification in the browser.
 
 ## User flow
 
