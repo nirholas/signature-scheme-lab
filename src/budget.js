@@ -51,3 +51,20 @@ export function signerCount(fields) {
   const parsed = Number.parseInt(fields.signatures ?? '', 10);
   return Number.isInteger(parsed) && parsed >= 1 && parsed <= 64 ? parsed : 1;
 }
+
+/**
+ * Parse `key=value` or `key: value` lines into an object. Each line is split at
+ * its first separator, so a value may itself contain `:` or `=` (a URL with a
+ * port, a query string). Lines with no separator are skipped.
+ */
+export function parseFields(value) {
+  return Object.fromEntries(
+    value
+      .split(/\n+/)
+      .map((line) => {
+        const at = line.search(/[:=]/);
+        return at < 0 ? [] : [line.slice(0, at).trim(), line.slice(at + 1).trim()];
+      })
+      .filter((pair) => pair.length === 2),
+  );
+}

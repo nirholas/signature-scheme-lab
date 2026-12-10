@@ -1,5 +1,13 @@
 import { SCHEMES } from './src/schemes.js';
-import { budgetFor, signerCount, V1_MAX, V1_OVERHEAD, LEGACY_MAX, LEGACY_OVERHEAD } from './src/budget.js';
+import {
+  budgetFor,
+  parseFields,
+  signerCount,
+  V1_MAX,
+  V1_OVERHEAD,
+  LEGACY_MAX,
+  LEGACY_OVERHEAD,
+} from './src/budget.js';
 
 const PRODUCT = {
   slug: 'signature-scheme-lab',
@@ -32,15 +40,6 @@ async function digest(value) {
   return Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-function fields(value) {
-  return Object.fromEntries(
-    value
-      .split(/\n+/)
-      .map((line) => line.split(/[:=]/, 2).map((x) => x.trim()))
-      .filter((pair) => pair.length === 2),
-  );
-}
-
 async function artifact(value) {
   const hash = await digest(value);
   const base = {
@@ -50,7 +49,7 @@ async function artifact(value) {
     createdAt: new Date().toISOString(),
     contentHash: 'sha256:' + hash,
   };
-  const parsed = fields(value);
+  const parsed = parseFields(value);
   return {
     ...base,
     schemeStudy: parsed,
@@ -112,7 +111,7 @@ async function generate() {
     size + V1_OVERHEAD <= V1_MAX
       ? 'Estimated to fit one v1 transaction with conservative overhead.'
       : 'Requires multipart envelopes; content remains UTF-8 safe.';
-  renderSchemes(signerCount(fields(source.value)));
+  renderSchemes(signerCount(parseFields(source.value)));
   return text;
 }
 

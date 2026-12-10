@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "node build.mjs && python3 -m http.server 4173 --directory dist",
-    "test": "node tests.mjs",
+    "test": "node tests.mjs && node tests-parser.mjs",
     "build": "node build.mjs",
     "deploy": "npm run build && wrangler deploy"
   },
