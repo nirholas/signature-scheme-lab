@@ -43,6 +43,6 @@
     "@noble/hashes": "2.5.0",
     "@noble/post-quantum": "0.8.0",
     "esbuild": "0.28.2",
-    "wrangler": "4.131.2"
+    "wrangler": "4.172.1"
   }
 }
