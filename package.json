@@ -3,13 +3,20 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "^22.20.0 || >=24.5.0"
+  },
   "scripts": {
-    "dev": "python3 -m http.server 4173",
+    "dev": "node build.mjs && python3 -m http.server 4173 --directory dist",
     "test": "node tests.mjs",
     "build": "node build.mjs",
     "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {
+    "@noble/curves": "2.5.0",
+    "@noble/hashes": "2.5.0",
+    "@noble/post-quantum": "0.8.0",
+    "esbuild": "0.28.2",
     "wrangler": "4.131.2"
   }
 }

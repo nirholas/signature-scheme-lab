@@ -5,7 +5,7 @@
 <!-- /three.ws:badges -->
 
 
-Compare byte budgets for Ed25519, secp256k1, BLS, and one-time signatures.
+Compare byte budgets for Ed25519, secp256k1, BLS, one-time signatures, ML-DSA and SLH-DSA.
 
 ## Why this exists
 
@@ -14,10 +14,12 @@ Solana transaction v1 raises the maximum transaction size from 1,232 to 4,096 by
 ## Working features
 
 - Responsive monochrome product UI with deterministic payload generation
+- Byte-budget table for Ed25519, secp256k1, BLS12-381, Lamport and Winternitz one-time signatures, ML-DSA-44/65/87 (FIPS 204) and SLH-DSA-SHA2-128s/128f (FIPS 205): public key, signature, total for N signers, fit against the v1 and legacy ceilings, and a quantum-safety column
+- A "Measure every scheme" button that runs real key generation, signing and verification in a Web Worker, checks the produced sizes against the standard, and confirms a tampered message and a tampered signature are rejected
 - Live UTF-8 byte meter, v1 fit estimate, and legacy transaction comparison
 - Wallet Standard discovery and v1 capability reporting
 - Copy and download flows with no server, account, analytics, or custody
-- Dependency-free production build and Cloudflare Workers static configuration
+- Production build that bundles `@noble/curves`, `@noble/hashes` and `@noble/post-quantum` with esbuild into same-origin scripts, plus a Cloudflare Workers static configuration
 - Product contract test, security headers, security policy, and architecture docs
 
 ## Status
@@ -27,6 +29,7 @@ This is a functional product prototype, not an audited transaction broadcaster. 
 ## Run
 
 ```bash
+npm ci
 npm test
 npm run build
 npm run dev

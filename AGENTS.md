@@ -4,7 +4,7 @@ Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and ot
 
 ## What this repository is
 
-Compare byte budgets for Ed25519, secp256k1, BLS, and one-time signatures.
+Compare byte budgets for Ed25519, secp256k1, BLS, one-time signatures, ML-DSA and SLH-DSA.
 
 - Source: https://github.com/nirholas/signature-scheme-lab
 - Primary language: HTML

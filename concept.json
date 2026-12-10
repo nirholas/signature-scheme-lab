@@ -2,7 +2,7 @@
   "slug": "signature-scheme-lab",
   "name": "Signature Scheme Lab",
   "kind": "crypto",
-  "description": "Compare byte budgets for Ed25519, secp256k1, BLS, and one-time signatures.",
+  "description": "Compare byte budgets for Ed25519, secp256k1, BLS, one-time signatures, ML-DSA and SLH-DSA.",
   "chain": "Solana",
   "transactionVersion": 1,
   "maxTransactionBytes": 4096,

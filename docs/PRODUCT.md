@@ -8,13 +8,14 @@ Compare byte budgets for Ed25519, secp256k1, BLS, and one-time signatures.
 
 1. Connect a Wallet Standard wallet to identify the creator and inspect v1 support.
 2. Edit the supplied crypto example.
-3. Generate a deterministic `txv1-labs/1` artifact with a SHA-256 content digest.
-4. Inspect encoded bytes, predicted v1 parts, and transaction savings over legacy.
-5. Copy or download the artifact for review and later publication.
+3. Read the signature byte-budget table, which sizes the `signatures` count from the source against 11 schemes, and optionally measure each scheme for real in a worker.
+4. Generate a deterministic `txv1-labs/1` artifact with a SHA-256 content digest.
+5. Inspect encoded bytes, predicted v1 parts, and transaction savings over legacy.
+6. Copy or download the artifact for review and later publication.
 
 ## Architecture
 
-The site is dependency-free HTML, CSS, and browser JavaScript. All transforms and hashes run locally with Web Crypto. The production build copies an immutable static artifact to `dist/`; Wrangler serves that directory from Cloudflare Workers. No secret, RPC key, wallet key, or user content crosses a project-owned server.
+The site is HTML, CSS, and browser JavaScript. Hashes run locally with Web Crypto, and signature schemes come from the audited `@noble` libraries (`@noble/curves`, `@noble/hashes`, `@noble/post-quantum`), bundled at build time. Lamport and Winternitz one-time signatures are implemented in `src/schemes.js` on SHA-256. `src/budget.js` holds the byte model. The production build copies an immutable static artifact to `dist/`; Wrangler serves that directory from Cloudflare Workers. No secret, RPC key, wallet key, or user content crosses a project-owned server.
 
 ## Production boundary
 
