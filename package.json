@@ -39,10 +39,10 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {
-    "@noble/curves": "2.5.0",
-    "@noble/hashes": "2.5.0",
-    "@noble/post-quantum": "0.8.0",
+    "@noble/curves": "2.5.2",
+    "@noble/hashes": "2.5.1",
+    "@noble/post-quantum": "0.8.1",
     "esbuild": "0.28.2",
-    "wrangler": "4.175.0"
+    "wrangler": "4.177.0"
   }
 }
